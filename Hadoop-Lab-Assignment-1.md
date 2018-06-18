@@ -1,6 +1,8 @@
-          Programming with Big Data – Lab Assignment 1
+                                 Programming with Big Data – Lab Assignment 1
+
 Name: Aravind Sheri, Class-ID – 18, Team - 6
 Name: Dileep Kumar, Class – ID – 3, Team - 6
+
 Problem Statement: Map Reduce code for finding the mutual friends of the users from the data of users and their list of friends.
 Approach: Separate tasks are done in Mapper and Reducer phase:
 Mapper Phase:
@@ -13,10 +15,10 @@ Reducer Phase:
 •	Keys and the friends list are stored in the dictionary and the output will be printed through iterating through the dictionary.
 Input: Input is given in the below format in a file.
  
-
+![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Input.PNG)
 
 Mapper Code:
- 
+![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Mapper.PNG) 
 Functionality:
 •	Input is loaded into the HDFS and it will be passed to the Mapper code and mapper code will run on each input data split to achieve parallelism.
 •	Each line consists of user and the user friends list separated by ‘->’.
@@ -24,7 +26,7 @@ Functionality:
 •	Friends is then converted into list and iterate through the list and produces the key value pair of user and friend.
 •	The result is then printed in key value pairs so that the reducer will run on the output produced by the mapper.
 Reducer Code:
- 
+ ![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Reducer.PNG)
 Functionality:
 •	The key value pairs produced by the mapper code will be the input for the reducer phase.
 •	An empty dictionary is created, and each line are then iterated and split the data into key and values.
@@ -37,16 +39,17 @@ Job Run:
 •	Hadoop-Streaming.jar in the Hadoop is used to run the Map Reduce code on the input data.
 •	Command: hadoop jar /usr/local/hadoop-2.9.0/share/hadoop/tools/lib/hadoop-streaming-2.9.0.jar -mapper mapper.py -reducer reducer.py -file /home/aravind/PycharmProjects/MapReduce/mapper.py  -file /home/aravind/PycharmProjects/MapReduce/reducer.py -input /frndsinput -output /frndsoutput9
  
+![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Command.PNG)
 •	The above screenshot shows the Hadoop command to run the Map Reduce code on the input data.
 •	The data will be split into parts internally and Map Reduce code will run on each part of the data and produces the data for the reducer.
 •	We need to provide an output directory for the output file to be store.
 •	We can do the CAT command to visualize the output.
 •	The below screenshot shows the running of the Hadoop Map Reduce jobs and the various tasks that are worked on the data.
 •	We can get all the data that is done internally.
- 
+ ![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/JobRun.PNG)
 
 Output: Below is the output screenshot for the above Map Reduce code and the input data.
- 
+ ![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Output.PNG)
 •	The above screenshot shows the output with mutual friends between the users.
 •	This way it is easier to pull the data quickly and efficiently when millions of users do a query.
 
@@ -66,43 +69,41 @@ Cassandra:
 •	Data is inserted into the Learner table using insert command.
 •	Various user data is inserted into the table.
 Table and Data:
- 
+ ![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Cassandra/Table.PNG)
 Queries:
 1.	Count total number of Learners:
 Query: select count(id) from Learner;
- 
+ ![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Cassandra/Count_Learners.PNG)
 2.	Get the data from Learner where for a particular course and status is enrolled.
 Query: cqlsh:test> select * from Learner where course_id = 201 and status = 'Enrolled' allow filtering;
  
-
+![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Cassandra/Course.PNG)
 3.	Get the learners data whose status is Enrolled.
 Query: cqlsh:test> select id, course_id, learner_name from Learner where status = 'Enrolled' allow filtering;
- 
+ ![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Cassandra/Enrolled.PNG)
 
 4.	Get the count of Learners data who are from USA.
 Query: cqlsh:test> select count(id) from Learner where country='USA' allow filtering;
- 
+ ![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Cassandra/People%20from%20USA.PNG)
 HBase:
 1.	Created the table Learner and the column families as Course and Personal.
 2.	Course column family contains Id, Date, Status as sub columns.
 3.	Personal column family contains Name, Country and Profession as sub columns.
 4.	We can get the data from the column families and get quickly.
+Table:
+![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Hbase/Table.PNG)
 Queries:
 1.	Get the count of total Learners.
 Query: count ‘Learner’
  
-
+![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Hbase/Count.PNG)
 2.	Get the details of a particular Learner.
 Query: hbase(main):024:0> get 'Learner', '101'
  
-
+![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Hbase/Learner.PNG)
 3.	Get the particular sub column value of a Leraner.
 Query: hbase(main):025:0> get 'Learner', '101', {COLUMN=>'Personal:name'}
- 
-
-
-
-
+![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Hbase/John.PNG) 
 
 
 HBase and Cassandra:
@@ -111,8 +112,8 @@ HBase and Cassandra:
 3.	The data in HBase is well organized and the retrieval is very fast.
 Below are the table and the data for the Learners:
 Cassandra:
- 
+ ![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Cassandra/Table.PNG)
 
 HBase:
- 
+ ![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Hbase/Table.PNG)
 
