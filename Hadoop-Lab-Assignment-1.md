@@ -90,6 +90,7 @@ HBase:
 2.	Course column family contains Id, Date, Status as sub columns.
 3.	Personal column family contains Name, Country and Profession as sub columns.
 4.	We can get the data from the column families and get quickly.
+
 Table:
 ![](https://raw.githubusercontent.com/sheriaravind/Hadoop-Lab-Assignment-1/master/Source/Screenshots/Hbase/Table.PNG)
 Queries:
